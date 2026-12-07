@@ -16,7 +16,10 @@ jobs:
           channel: stable
       - run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
       - run: flutter create --project-name daily_words --org com.example --platforms=android .
-      - run: flutter pub get
+      - run: flutter pub add http shared_preferences
+      - run: cp app/main.dart lib/main.dart
+      - run: |
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/><application#' android/app/src/main/AndroidManifest.xml
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
